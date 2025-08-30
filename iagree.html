@@ -1,0 +1,980 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Agree - Learn • Build • Earn • Inspire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            --gradient-2: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        section {
+            padding: 5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Particle Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #4ecdc4;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .main-logo {
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            color: white;
+            font-size: 5rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(78, 205, 196, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0);
+            }
+        }
+        
+        /* Donation Section */
+        #donation {
+            background: var(--gradient-2);
+            color: white;
+            text-align: center;
+        }
+        
+        .donation-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .support-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .donation-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .donation-option {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s ease;
+        }
+        
+        .donation-option:hover {
+            transform: translateY(-10px);
+        }
+        
+        .qr-container {
+            position: relative;
+            margin: 1rem auto;
+            width: 200px;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .download-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .qr-container:hover .download-overlay {
+            opacity: 1;
+        }
+        
+        .download-btn {
+            color: white;
+            background: var(--gradient);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .upi-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .upi-id {
+            background: white;
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upi-id:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .upi-id i {
+            margin-left: 10px;
+            color: #6366f1;
+        }
+        
+        .copy-tooltip {
+            position: relative;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            width: 140px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #555 transparent transparent transparent;
+        }
+        
+        .show-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Apps Section */
+        #apps {
+            text-align: center;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .app-img {
+            height: 200px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .app-content {
+            padding: 1.5rem;
+        }
+        
+        .app-card .btn {
+            margin-top: 1rem;
+        }
+        
+        .coming-soon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* About Section */
+        #about {
+            background: #f1f5f9;
+            text-align: center;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .icon-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .icon-item {
+            text-align: center;
+        }
+        
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .icon-item:nth-child(2) .icon-circle {
+            animation-delay: 0.5s;
+        }
+        
+        .icon-item:nth-child(3) .icon-circle {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #4ecdc4;
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .main-logo {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .donation-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .icon-grid {
+                gap: 1.5rem;
+            }
+        }
+        
+        /* Animation Classes */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sound-toggle i {
+            font-size: 1.5rem;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: var(--gradient);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Sound Toggle -->
+    <div class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">UPI ID copied to clipboard!</div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-check-circle"></i>
+                <span>I Agree</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#donation">Support</a></li>
+                <li><a href="#apps">Creations</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <div class="logo-container">
+                <div class="main-logo">
+                    <!-- Replace with your logo image -->
+                    <img src="https://i.ibb.co/RGzNbVkJ/i-agree-logo.png" alt="I Agree Logo" class="logo-image">
+                </div>
+            </div>
+            <h1>I Agree</h1>
+            <div class="tagline">Learn • Build • Earn • Inspire</div>
+            <p>Join me on my journey of creating amazing apps and websites while sharing the process with the world.</p>
+            <a href="#donation" class="btn">Support My Journey</a>
+        </div>
+    </section>
+    
+    <!-- Donation Section -->
+    <section id="donation">
+        <div class="container donation-content">
+            <h2>Support My Journey 🚀</h2>
+            
+            <div class="support-text">
+                <p>Your support is the fuel that keeps me going! Every contribution, no matter how small, helps me create more content, build better apps, and share my journey with you. Together, we can make a difference!</p>
+            </div>
+            
+            <div class="donation-options">
+                <div class="donation-option hidden">
+                    <h3>Scan & Pay</h3>
+                    <div class="qr-container">
+                        <div class="qr-code">
+                            <!-- Replace with your QR code image -->
+                            <img src="https://i.ibb.co/hxGm2pcg/qr-code.png" alt="QR Code for donations" style="width:100%; height:100%; object-fit:contain;">
+                        </div>
+                        <div class="download-overlay">
+                            <a href="https://i.ibb.co/hxGm2pcg/qr-code.png" download="I-Agree-Donation-QR" class="download-btn" id="downloadQr">
+                                <i class="fas fa-download"></i> Download QR
+                            </a>
+                        </div>
+                    </div>
+                    <p>Scan the QR code with any UPI app</p>
+                    <p class="small">(Download and save to your gallery for easy access)</p>
+                </div>
+                
+                <div class="donation-option hidden">
+                    <h3>UPI Transfer</h3>
+                    <div class="upi-container">
+                        <div class="upi-id" id="upiId">
+                            <span>junaidansari91india@okicici</span>
+                            <i class="fas fa-copy"></i>
+                        </div>
+                        <div class="copy-tooltip">
+                            <span class="tooltip-text" id="tooltip">Copy to clipboard</span>
+                        </div>
+                        <p>Click to copy UPI ID</p>
+                    </div>
+                    <a href="#" class="btn" style="background: white; color: #ff6b6b;" id="donateBtn">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Apps Showcase Section -->
+    <section id="apps">
+        <div class="container">
+            <h2>My Creations</h2>
+            <p>Check out the apps and websites I've built on my learning journey.</p>
+            
+            <div class="apps-grid">
+                <!-- App Card 1 - Coming Soon -->
+                <div class="app-card hidden">
+                    <div class="coming-soon">Coming Soon</div>
+                    <div class="app-img">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>Mobile App Project</h3>
+                        <p>An innovative mobile application that solves real-world problems with elegant design.</p>
+                        <a href="#" class="btn">Notify Me</a>
+                    </div>
+                </div>
+                
+                <!-- App Card 2 - Coming Soon -->
+                <div class="app-card hidden">
+                    <div class="coming-soon">Coming Soon</div>
+                    <div class="app-img">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>Web Application</h3>
+                        <p>A responsive web application with modern features and user-friendly interface.</p>
+                        <a href="#" class="btn">Notify Me</a>
+                    </div>
+                </div>
+                
+                <!-- App Card 3 - Coming Soon -->
+                <div class="app-card hidden">
+                    <div class="coming-soon">Coming Soon</div>
+                    <div class="app-img">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>Game Development</h3>
+                        <p>An engaging game project with immersive gameplay and stunning visuals.</p>
+                        <a href="#" class="btn">Notify Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about">
+        <div class="container about-content">
+            <h2>About Me</h2>
+            <p>I am learning to build apps & websites step by step and sharing my journey with the world. Follow along as I grow my skills and create useful tools and applications.</p>
+            
+            <div class="icon-grid">
+                <div class="icon-item hidden">
+                    <div class="icon-circle">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Learn</h3>
+                    <p>Continuously expanding my knowledge</p>
+                </div>
+                
+                <div class="icon-item hidden">
+                    <div class="icon-circle">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Build</h3>
+                    <p>Creating projects with new technologies</p>
+                </div>
+                
+                <div class="icon-item hidden">
+                    <div class="icon-circle">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Earn</h3>
+                    <p>Monetizing skills through valuable work</p>
+                </div>
+                
+                <div class="icon-item hidden">
+                    <div class="icon-circle">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Inspire</h3>
+                    <p>Sharing knowledge to help others grow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <!-- Add your social media links here -->
+            </div>
+            <p>Connect with me on social media for updates and behind-the-scenes content!</p>
+            <p>&copy; 2023 I Agree. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#4ecdc4" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#4ecdc4",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                playSound('click');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // UPI ID copy functionality
+        const upiId = document.getElementById('upiId');
+        const tooltip = document.getElementById('tooltip');
+        const notification = document.getElementById('notification');
+        
+        upiId.addEventListener('click', () => {
+            const upiText = 'junaidansari91india@okicici';
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(upiText).then(() => {
+                // Show tooltip
+                tooltip.classList.add('show-tooltip');
+                tooltip.textContent = 'Copied!';
+                
+                // Show notification
+                notification.classList.add('show');
+                playSound('success');
+                
+                // Hide tooltip after 2 seconds
+                setTimeout(() => {
+                    tooltip.classList.remove('show-tooltip');
+                }, 2000);
+                
+                // Hide notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                tooltip.textContent = 'Failed to copy';
+                tooltip.classList.add('show-tooltip');
+                playSound('error');
+            });
+        });
+        
+        // Reset tooltip on mouse leave
+        upiId.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                tooltip.classList.remove('show-tooltip');
+                tooltip.textContent = 'Copy to clipboard';
+            }, 1000);
+        });
+        
+        // Sound effects
+        let soundEnabled = true;
+        const soundToggle = document.getElementById('soundToggle');
+        
+        // Preload sounds
+        const sounds = {
+            click: new Audio('data:audio/wav;base64,UklGRl4QAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YToQAAD'),
+            success: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAA='),
+            error: new Audio('data:audio/wav;base64,UklGRh4AAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQwAAA==')
+        };
+        
+        // Create simple sound effects using base64 encoded data
+        function playSound(type) {
+            if (!soundEnabled) return;
+            
+            try {
+                const sound = sounds[type];
+                sound.currentTime = 0;
+                sound.play();
+            } catch (e) {
+                console.log("Sound playback error:", e);
+            }
+        }
+        
+        // Toggle sound on/off
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playSound('click');
+            } else {
+                soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        });
+        
+        // Add sound to buttons
+        document.querySelectorAll('.btn, .download-btn, .social-link').forEach(button => {
+            button.addEventListener('click', () => {
+                playSound('click');
+            });
+        });
+        
+        // Scroll indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollIndicator').style.width = scrollPercent + '%';
+        });
+        
+        // Download QR code with sound
+        document.getElementById('downloadQr').addEventListener('click', () => {
+            playSound('success');
+        });
+        
+        // Donate button
+        document.getElementById('donateBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            playSound('success');
+            alert('Thank you for your donation! 🙏\n\nYou will be redirected to your UPI app shortly.');
+        });
+    </script>
+</body>
+</html>
